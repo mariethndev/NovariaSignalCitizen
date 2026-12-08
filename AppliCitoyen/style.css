@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap');
+
+:root {
+    --color-primary: #581C87;
+    --color-secondary: #D97706;
+    --color-text: #18181B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Navigation */
+
+.nav {
+    background-color: var(--color-primary);
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 10px 16px;
+}
+
+.logo {
+    margin-right: auto;
+}
+
+.logo img {
+    height: 40px;
+    display: block;
+}
+
+.nav ul {
+    list-style: none;
+}
+
+.nav li,
+.nav button {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav button {
+    background: none;
+    border: none;
+    color: white;
+}
+
+/* Hero */
+
+.hero {
+    position: relative;
+    min-height: 220px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+/* L'image remplit toute la section, comme un fond */
+.hero .bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+.hero-header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 1.3rem;
+}
+
+.hero button {
+    background-color: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-weight: 700;
+}
+
+/* Cartes */
+
+.container-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 16px;
+}
+
+.card {
+    width: 220px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.card p {
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+/* FAQ */
+
+.faq-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px 40px;
+}
+
+.faq-container h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.faq-container details {
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 12px;
+    padding: 8px 16px;
+    text-align: center;
+}
+
+.faq-container summary {
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* Footer */
+
+footer {
+    margin-top: auto;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 18px 16px;
+    text-align: center;
+    font-size: 0.7rem;
+}
+
+/* Tablette et desktop */
+
+@media (min-width: 768px) {
+    .nav {
+        padding: 14px 40px;
+        gap: 10px 28px;
+    }
+
+    .img-bg {
+        min-height: 320px;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .container-card {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 40px;
+        padding: 50px 40px;
+    }
+
+    .card {
+        width: 200px;
+    }
+}
+
+/* Menu burger */
+
+.nav {
+    position: relative;
+}
+
+.burger-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    line-height: 1;
+    padding: 4px 8px;
+}
+
+.burger-btn:focus-visible {
+    outline: 3px solid var(--color-secondary);
+}
+
+
+.menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    width: 220px;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.menu.open {
+    display: flex;
+}
+
+.menu a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.menu a:hover {
+    color: var(--color-secondary);
+}
+
+.faq-erreur {
+    text-align: center;
+}
+
+/* Tablette et desktop : plus de burger, liens en ligne */
+@media (min-width: 768px) {
+    .burger-btn {
+        display: none;
+    }
+
+    .menu {
+        display: flex;
+        position: static;
+        width: auto;
+        flex-direction: row;
+        gap: 28px;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .menu a {
+        color: white;
+        font-size: 0.8rem;
+    }
+
+    .menu a:hover {
+        color: #F59E0B;
+    }
+}
