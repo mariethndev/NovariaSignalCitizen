@@ -1,0 +1,107 @@
+{% extends 'base.html.twig' %}
+
+{% form_theme form 'form/theme.html.twig' %}
+
+{% block title %}Créer un signalement{% endblock %}
+
+{% block body %}
+
+    <h1>Créer un signalement</h1>
+
+    <p>
+        Participez à l'amélioration de votre ville
+        en signalant un problème.
+    </p>
+
+    <section class="form-card">
+
+        <h2>Informations du signalement</h2>
+
+        <p>Les champs marqués d'un * sont obligatoires.</p>
+
+        {{ form_start(form, {
+            'attr': {
+                'novalidate': 'novalidate',
+                'data-controller': 'submit',
+                'data-action': 'submit->submit#submit turbo:submit-end->submit#reset'
+            }
+        }) }}
+
+            {% if form.vars.submitted and not form.vars.valid %}
+
+                <div class="error-summary"
+                     id="error-summary"
+                     tabindex="-1"
+                     role="region"
+                     aria-labelledby="error-summary-title"
+                     data-controller="error-summary">
+
+                    <h3 id="error-summary-title">
+                        Votre formulaire contient des erreurs
+                    </h3>
+
+                    <p>Veuillez corriger les erreurs suivantes :</p>
+
+                    <ul>
+
+                        {% for error in form.vars.errors %}
+
+                            <li>{{ error.message }}</li>
+
+                        {% endfor %}
+
+                        {% for field in form %}
+
+                            {% for error in field.vars.errors %}
+
+                                <li>
+
+                                    {% if 'hidden' not in field.vars.block_prefixes %}
+
+                                        <a href="#{{ field.vars.id }}"
+                                           data-action="click->error-summary#focusField">
+
+                                            {{ field.vars.label }} :
+                                            {{ error.message }}
+
+                                        </a>
+
+                                    {% else %}
+
+                                        {{ error.message }}
+
+                                    {% endif %}
+
+                                </li>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            {% endif %}
+
+            {{ form_errors(form) }}
+
+            {{ form_row(form.categorie) }}
+
+            {{ form_row(form.adresse) }}
+
+            {{ form_row(form.description) }}
+
+            <button type="submit"
+                    class="btn-primary"
+                    data-submit-target="button">
+
+                Envoyer mon signalement
+
+            </button>
+
+        {{ form_end(form) }}
+
+    </section>
+
+{% endblock %}

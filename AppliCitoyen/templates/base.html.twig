@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+        <title>{% block title %}Novaria Signal{% endblock %}</title>
+
+        {% block stylesheets %}
+        {% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}
+                {{ importmap('app') }}
+            {% endblock %}
+        {% endblock %}
+    </head>
+
+    <body>
+
+        <header class="header">
+            <a href="{{ path('app_signalement_creation') }}" class="brand">
+                <img src="{{ asset('images/logo.png') }}"
+                     alt="Novaria Signal"
+                     class="logo">
+            </a>
+
+            <nav class="navigation" aria-label="Navigation principale">
+                <a href="{{ path('app_signalement_creation') }}">
+                    Créer un signalement
+                </a>
+
+                <a href="{{ path('app_signalement_liste') }}">
+                    Mes signalements
+                </a>
+            </nav>
+        </header>
+
+        <main class="main-container" id="main-content">
+            {% block body %}
+            {% endblock %}
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 Novaria Signal - Application citoyenne</p>
+        </footer>
+
+    </body>
+</html>

@@ -1,0 +1,739 @@
+/* =========================================
+   1. CHARTE GRAPHIQUE NOVARIA SIGNAL
+========================================= */
+
+:root {
+    --color-primary: #531B80;
+    --color-secondary: #DE8000;
+    --color-white: #FFFFFF;
+    --color-text: #212121;
+    --color-background: #F8F6FA;
+    --color-border: #DDD6E4;
+    --color-success: #237A48;
+    --color-error: #B42318;
+    --color-button: #A95100;
+    --color-button-hover: #874100;
+    --color-muted: #626262;
+    --border-radius: 12px;
+}
+
+/* =========================================
+   2. CONFIGURATION GÉNÉRALE
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--color-primary);
+}
+
+h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.3;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.header {
+    background-color: var(--color-primary);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 45px;
+    height: auto;
+}
+
+/* =========================================
+   4. NAVIGATION
+========================================= */
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.navigation a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+.header a:focus-visible {
+    outline-color: var(--color-white);
+}
+
+/* =========================================
+   5. CONTENU PRINCIPAL
+========================================= */
+
+.main-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    flex: 1;
+}
+/* ========================================
+   TEXTES D'AIDE ACCESSIBLES
+======================================== */
+
+.form-help,
+.form-group .help-text {
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555555;
+}
+
+/* =========================================
+   6. FORMULAIRE DE SIGNALEMENT
+========================================= */
+/* Amélioration du contraste des consignes */
+
+.form-card > p {
+    color: #444444;
+    opacity: 1;
+}
+
+.form-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin: 24px auto;
+    max-width: 750px;
+    box-shadow: 0 4px 20px rgba(83, 27, 128, 0.08);
+}
+
+.form-card h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.form-card p {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+/* Organisation du formulaire */
+
+.form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+/* =========================================
+   7. LABELS ET CHAMPS OBLIGATOIRES
+========================================= */
+
+.form-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--color-text);
+}
+
+.form-card label.required::after {
+    content: " *";
+    color: var(--color-error);
+}
+
+/* =========================================
+   8. CHAMPS DU FORMULAIRE
+========================================= */
+
+.form-card input:not([type="hidden"]),
+.form-card select,
+.form-card textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #958A9D;
+    border-radius: 8px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+.form-card input::placeholder,
+.form-card textarea::placeholder {
+    color: #757575;
+}
+
+.form-card select {
+    cursor: pointer;
+    min-height: 48px;
+}
+
+.form-card input:not([type="hidden"]) {
+    min-height: 48px;
+}
+
+.form-card textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* Survol des champs */
+
+.form-card input:hover,
+.form-card select:hover,
+.form-card textarea:hover {
+    border-color: var(--color-primary);
+}
+
+/* Focus accessible */
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    border-color: var(--color-primary);
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   9. BOUTON PRINCIPAL
+========================================= */
+
+.btn-primary {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 24px;
+    background-color: var(--color-button);
+    color: var(--color-white);
+    border: none;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-button-hover);
+}
+
+.btn-primary:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   10. ERREURS DE VALIDATION SYMFONY
+========================================= */
+
+.form-card form ul {
+    margin: 8px 0;
+    padding-left: 20px;
+    color: var(--color-error);
+    font-size: 14px;
+}
+
+.form-card [aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+    background-color: #FFF5F5;
+}
+
+/* Texte d'aide */
+
+.form-card .help-text {
+    font-size: 14px;
+    color: var(--color-muted);
+    margin-top: 6px;
+}
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: 16px;
+    font-size: 14px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* Champs invalides */
+
+.form-card input[aria-invalid="true"],
+.form-card select[aria-invalid="true"],
+.form-card textarea[aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+    background-color: #FFF5F5;
+}
+
+.form-error {
+    color: var(--color-error);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* =========================================
+   RÉCAPITULATIF ACCESSIBLE DES ERREURS
+========================================= */
+
+.error-summary {
+    background-color: #FFF5F5;
+    border: 2px solid var(--color-error);
+    border-radius: 8px;
+    padding: 20px;
+    color: var(--color-error);
+}
+
+.error-summary h3 {
+    color: var(--color-error);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.error-summary p {
+    color: var(--color-error);
+    margin-bottom: 12px;
+}
+
+.error-summary ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.error-summary li {
+    margin-bottom: 8px;
+}
+
+.error-summary a {
+    color: var(--color-error);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.error-summary:focus {
+    outline: 3px solid var(--color-error);
+    outline-offset: 4px;
+}
+
+/* Bouton pendant l'envoi du formulaire */
+
+.btn-primary:disabled {
+    background-color: #E0E0E0;
+    color: #555555;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.btn-primary:disabled:hover {
+    background-color: #E0E0E0;
+}
+
+/* ========================================
+   ERREUR DE CHARGEMENT
+======================================== */
+
+.loading-error {
+    background-color: #FFF5F5;
+    border: 1px solid var(--color-error);
+    border-radius: var(--border-radius);
+    padding: 32px 24px;
+    margin: 32px 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.loading-error h2 {
+    color: var(--color-error);
+    margin-top: 0;
+}
+
+.loading-error p {
+    margin-bottom: 24px;
+}
+
+.loading-error .btn-primary {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* =========================================
+   12. RESPONSIVE MOBILE-FIRST
+========================================= */
+
+@media (min-width: 768px) {
+
+    .header {
+        padding: 20px 40px;
+    }
+
+    .main-container {
+        padding: 40px 24px;
+    }
+
+    .form-card {
+        padding: 40px;
+    }
+
+    .btn-primary {
+        width: auto;
+        align-self: flex-end;
+        min-width: 240px;
+    }
+}
+
+/* ========================================
+   PAGE MES SIGNALEMENTS
+======================================== */
+
+.signalement-count {
+    color: #555555;
+    margin-bottom: 20px;
+}
+
+.signalements-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+/* Carte de signalement */
+
+.signalement-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.signalement-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.signalement-reference {
+    font-size: 20px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.signalement-category {
+    font-size: 18px;
+    color: var(--color-text);
+    margin: 12px 0;
+}
+
+.signalement-address {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.signalement-date {
+    font-size: 14px;
+    color: #555555;
+}
+
+/* Badges de statut */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-recu {
+    background-color: #FFF0D5;
+    color: #854500;
+}
+
+.status-en-cours {
+    background-color: #E0EDFF;
+    color: #164C96;
+}
+
+.status-resolu {
+    background-color: #E1F4E8;
+    color: #237A48;
+}
+
+.status-default {
+    background-color: #EEEEEE;
+    color: #444444;
+}
+
+/* État vide */
+
+.empty-state {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 40px 24px;
+    margin: 32px 0;
+    text-align: center;
+}
+
+.empty-state h2 {
+    margin-top: 0;
+}
+
+.empty-state p {
+    margin-bottom: 24px;
+}
+
+.empty-state .btn-primary {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* Actions */
+
+.signalement-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--color-border);
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+.btn-secondary {
+    display: inline-block;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: 30px;
+    padding: 10px 20px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 600;
+    transition: background-color 0.2s,
+                color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* ========================================
+   PAGE SUIVI DU SIGNALEMENT
+======================================== */
+
+/* Lien de retour */
+
+.back-link {
+    display: inline-block;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Cartes de détail */
+
+.detail-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin: 24px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.detail-card > h2 {
+    margin-top: 0;
+}
+
+.detail-card .signalement-header {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+}
+
+/* Informations du signalement */
+
+.detail-list {
+    margin: 0;
+}
+
+.detail-list dt {
+    color: var(--color-text);
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.detail-list dd {
+    margin: 6px 0 0;
+    color: #444444;
+    overflow-wrap: anywhere;
+}
+
+.detail-description {
+    white-space: pre-wrap;
+}
+
+/* Historique chronologique */
+
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 28px;
+}
+
+.timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    bottom: 0;
+    left: 15px;
+    width: 2px;
+    background-color: var(--color-border);
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+/* Marqueur de la frise */
+
+.timeline-marker {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-success);
+    color: var(--color-white);
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.timeline-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.timeline-content h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.timeline-content time {
+    display: block;
+    font-size: 14px;
+    color: #555555;
+    margin-top: 4px;
+}
+
+.timeline-content p {
+    margin: 8px 0 0;
+}
+
+/* Responsive */
+
+@media (min-width: 768px) {
+
+    .detail-card {
+        padding: 32px;
+    }
+}
+/* Responsive */
+
+@media (min-width: 768px) {
+
+    .signalements-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .signalement-card {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .signalement-actions .btn-secondary {
+        width: 100%;
+    }
+}
