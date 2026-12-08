@@ -1,0 +1,45 @@
+{% use 'form_div_layout.html.twig' %}
+
+{% block form_row %}
+
+    {% set has_errors = errors|length > 0 %}
+    {% set described_by = [] %}
+    {% set widget_attr = attr %}
+
+    {% if help is not empty %}
+        {% set described_by = described_by|merge([id ~ '_help']) %}
+    {% endif %}
+
+    {% if has_errors %}
+        {% set described_by = described_by|merge([id ~ '_errors']) %}
+
+        {% set widget_attr = widget_attr|merge({
+            'aria-invalid': 'true'
+        }) %}
+    {% endif %}
+
+    {% if described_by is not empty %}
+        {% set widget_attr = widget_attr|merge({
+            'aria-describedby': described_by|join(' ')
+        }) %}
+    {% endif %}
+
+    <div class="form-group">
+
+        {{ form_label(form) }}
+
+        {{ form_widget(form, {
+            'attr': widget_attr
+        }) }}
+
+        {{ form_help(form) }}
+
+        {% if has_errors %}
+            <div id="{{ id }}_errors" class="form-error">
+                {{ form_errors(form) }}
+            </div>
+        {% endif %}
+
+    </div>
+
+{% endblock %}

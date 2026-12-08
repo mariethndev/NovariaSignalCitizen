@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes signalements{% endblock %}
+
+{% block body %}
+
+    <h1>Mes signalements</h1>
+
+    <p>
+        Retrouvez vos signalements et suivez leur état de traitement.
+    </p>
+
+    {% if erreur %}
+
+        <section class="loading-error"
+                 aria-labelledby="loading-error-title">
+
+            <h2 id="loading-error-title">
+                Impossible de charger vos signalements
+            </h2>
+
+            <p>
+                Une erreur est survenue lors de la récupération
+                de vos signalements.
+                Veuillez réessayer dans quelques instants.
+            </p>
+
+            <a href="{{ path('app_signalement_liste') }}"
+               class="btn-primary">
+                Réessayer
+            </a>
+
+        </section>
+
+    {% elseif signalements is empty %}
+
+        <section class="empty-state">
+
+            <h2>Aucun signalement</h2>
+
+            <p>
+                Vous n'avez pas encore effectué de signalement.
+            </p>
+
+            <a href="{{ path('app_signalement_creation') }}"
+               class="btn-primary">
+                Créer mon premier signalement
+            </a>
+
+        </section>
+
+    {% else %}
+
+        <p class="signalement-count">
+            {{ signalements|length }}
+            signalement{{ signalements|length > 1 ? 's' : '' }}
+        </p>
+
+        <ul class="signalements-list">
+
+            {% for signalement in signalements %}
+
+                <li class="signalement-card">
+
+                    <div class="signalement-header">
+
+                        <h2 class="signalement-reference">
+                            {{ signalement.reference }}
+                        </h2>
+
+                        {% set statusClass = {
+                            'Reçu': 'status-recu',
+                            'En cours': 'status-en-cours',
+                            'Résolu': 'status-resolu'
+                        } %}
+
+                        <span class="status-badge {{ statusClass[signalement.statut]|default('status-default') }}">
+                            {{ signalement.statut }}
+                        </span>
+
+                    </div>
+
+                    <h3 class="signalement-category">
+                        {{ signalement.categorie }}
+                    </h3>
+
+                    <p class="signalement-address">
+                        <strong>Adresse :</strong>
+                        {{ signalement.adresse }}
+                    </p>
+
+                    <p class="signalement-date">
+                        Signalé le
+                        <time datetime="{{ signalement.date_creation }}">
+                            {{ signalement.date_creation|date('d/m/Y', 'Europe/Paris') }}
+                        </time>
+                    </p>
+
+                    <div class="signalement-actions">
+
+                        <a href="{{ path('app_signalement_suivi', {
+                            'reference': signalement.reference
+                        }) }}"
+                           class="btn-secondary"
+                           aria-label="Consulter le suivi du signalement {{ signalement.reference }}">
+
+                            Consulter le suivi →
+
+                        </a>
+
+                    </div>
+
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% endif %}
+
+{% endblock %}

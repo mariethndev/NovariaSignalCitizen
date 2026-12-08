@@ -1,0 +1,124 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suivi du signalement{% endblock %}
+
+{% block body %}
+
+    <a href="{{ path('app_signalement_liste') }}"
+       class="back-link">
+        ← Retour à mes signalements
+    </a>
+
+    <h1>Suivi du signalement</h1>
+
+    {% if signalement is null %}
+
+        <section class="empty-state">
+
+            <h2>Signalement introuvable</h2>
+
+            <p>
+                Aucun signalement ne correspond à la référence
+                <strong>{{ reference }}</strong>
+                dans votre session.
+            </p>
+
+            <a href="{{ path('app_signalement_liste') }}"
+               class="btn-primary">
+                Retour à mes signalements
+            </a>
+
+        </section>
+
+    {% else %}
+
+        {% set statusClass = {
+            'Reçu': 'status-recu',
+            'En cours': 'status-en-cours',
+            'Résolu': 'status-resolu'
+        } %}
+
+        <section class="detail-card">
+
+            <div class="signalement-header">
+
+                <h2 class="signalement-reference">
+                    {{ signalement.reference }}
+                </h2>
+
+                <span class="status-badge {{ statusClass[signalement.statut]|default('status-default') }}">
+                    {{ signalement.statut }}
+                </span>
+
+            </div>
+
+            <h3>Informations du signalement</h3>
+
+            <dl class="detail-list">
+
+                <dt>Catégorie du problème</dt>
+                <dd>{{ signalement.categorie }}</dd>
+
+                <dt>Adresse du problème</dt>
+                <dd>{{ signalement.adresse }}</dd>
+
+                <dt>Description du problème</dt>
+                <dd class="detail-description">{{ signalement.description }}</dd>
+
+                <dt>Date du signalement</dt>
+                <dd>
+                    <time datetime="{{ signalement.date_creation }}">
+                        {{ signalement.date_creation|date('d/m/Y à H:i', 'Europe/Paris') }}
+                    </time>
+                </dd>
+
+            </dl>
+
+        </section>
+
+        <section class="detail-card">
+
+            <h2>Historique du traitement</h2>
+
+            {% if signalement.historique is empty %}
+
+                <p>Aucun événement disponible pour le moment.</p>
+
+            {% else %}
+
+                <ol class="timeline">
+
+                    {% for evenement in signalement.historique %}
+
+                        <li class="timeline-item">
+
+                            <div class="timeline-marker"
+                                 aria-hidden="true">
+                                ✓
+                            </div>
+
+                            <div class="timeline-content">
+
+                                <h3>{{ evenement.statut }}</h3>
+
+                                <time datetime="{{ evenement.date }}">
+                                    {{ evenement.date|date('d/m/Y à H:i', 'Europe/Paris') }}
+                                </time>
+
+                                <p>{{ evenement.message }}</p>
+
+                            </div>
+
+                        </li>
+
+                    {% endfor %}
+
+                </ol>
+
+            {% endif %}
+
+        </section>
+
+    {% endif %}
+
+{% endblock %}
