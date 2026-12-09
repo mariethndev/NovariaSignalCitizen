@@ -1,0 +1,171 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# CONTRAT D'INTERFACE – EXEMPLE À ADAPTER  (Citizen BC01 ↔ API pédagogique)
+# Novaria Signal · PFR CDWFS 2026-2027
+#
+# Mode d'emploi
+#  1. Copiez ce fichier dans votre dépôt : docs/contrat-api.yaml
+#  2. Le 2 décembre, remplacez CHAQUE valeur d'exemple par ce que renvoie
+#     l'API pédagogique du kit (noms de champs, statuts, rôles, codes d'erreur).
+#  3. Renseignez x-etat sur chaque route :
+#       Réel    = servie par l'API pédagogique, testée depuis votre front
+#       Simulé  = donnée en dur dans le front, en attendant la route
+#       À faire = ni l'un ni l'autre
+#  4. Toute modification = un commit qui explique ce qui change (ex. « contrat: ajoute 409 sur PATCH »).
+#
+# Format : OpenAPI 3.1 simplifié. Lisible tel quel, et importable dans
+# Swagger Editor, Bruno, Insomnia ou Postman si vous le souhaitez.
+# ─────────────────────────────────────────────────────────────────────────────
+openapi: 3.1.0
+info:
+  title: API Novaria Signal – contrat Citizen ↔ API (EXEMPLE)
+  version: 0.1.0          # incrémentez à chaque changement décidé par l'équipe
+  description: |
+    Équipe : <nom de l'équipe>  ·  Front Citizen : <noms>  ·  Relu par : <nom>
+    Validé le : <date>  ·  Prochaine revue : 9 décembre 2026
+servers:
+  - url: http://127.0.0.1:3001/api
+    description: API pédagogique du kit (Réel)
+  - url: http://127.0.0.1:3005/api
+    description: API pédagogique lancée avec --port 3005
+
+# ── Rôles et droits ──────────────────────────────────────────────────────────
+x-roles:
+  citoyen: [deposer, consulter_ses_signalements]
+  agent:   [lire, traiter]
+  lecteur: [lire]            # élu, consultation seule
+x-authentification: |
+  En-tête Authorization: Bearer <jeton>. API pédagogique : demo-citoyen, demo-agent, demo-lecteur.
+  Jetons de démonstration uniquement. Aucun jeton réel dans le dépôt.
+
+# ── Cycle de vie d'un signalement ────────────────────────────────────────────
+x-statuts:
+  submitted:   { libelle_citoyen: Déposé,                 libelle_agent: Nouveau }
+  in_progress: { libelle_citoyen: En cours de traitement, libelle_agent: En cours }
+  resolved:    { libelle_citoyen: Résolu,                 libelle_agent: Résolu }
+  rejected:    { libelle_citoyen: Non retenu,             libelle_agent: Non retenu }
+x-transitions:            # toute autre transition => 409 Conflict
+  submitted:   [in_progress, rejected]
+  in_progress: [resolved]
+
+paths:
+  /signalements:
+    get:
+      summary: Liste filtrée (dashboard agent)
+      x-etat: Simulé
+      x-roles: [agent, lecteur]
+      parameters:
+        - { name: district, in: query, schema: { type: string, enum: [Centre, Nord, Sud] } }
+        - { name: status,   in: query, schema: { $ref: '#/components/schemas/Statut' } }
+        - { name: q,        in: query, description: texte du titre ou référence exacte, schema: { type: string } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Liste' } } } }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+    post:
+      summary: Dépôt d'un signalement par un citoyen
+      x-etat: À faire
+      x-roles: [citoyen]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          description: Même clé = même intention. Un second envoi renvoie le signalement déjà créé (200) au lieu d'un doublon.
+          schema: { type: string }
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NouveauSignalement' }
+            example: { title: Lampadaire éteint rue Neuve, category: eclairage, district: Centre, description: Éteint depuis trois soirs devant le numéro 8. }
+      responses:
+        '201': { description: Créé, content: { application/json: { schema: { $ref: '#/components/schemas/Signalement' } } } }
+        '200': { description: Déjà créé avec cette Idempotency-Key }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '422': { $ref: '#/components/responses/Invalide' }
+
+  /signalements/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      summary: Détail avec historique
+      x-etat: Simulé
+      x-roles: [agent, lecteur]
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Signalement' } } } }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '404': { description: Signalement introuvable }
+    patch:
+      summary: Changer le statut (traitement agent)
+      x-etat: Simulé
+      x-roles: [agent]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, required: [status], properties: { status: { $ref: '#/components/schemas/Statut' } } }
+            example: { status: in_progress }
+      responses:
+        '200': { description: Statut changé, renvoie le signalement à jour }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '409':
+          description: Transition interdite (le signalement a changé entre-temps). Le corps contient l'état réel.
+          content:
+            application/json:
+              example: { error: 'Transition interdite : in_progress vers in_progress', current: { id: 17, status: in_progress } }
+        '422': { $ref: '#/components/responses/Invalide' }
+
+  /stats:
+    get:
+      summary: Statistiques agrégées (datées)
+      x-etat: Simulé
+      x-roles: [agent, lecteur]
+      responses:
+        '200':
+          description: OK – computed_at indique la date de calcul (cache serveur de 30 s)
+          content: { application/json: { example: { total: 16, by_status: { submitted: 10 }, by_district: { Centre: 7 }, computed_at: '2026-12-09T09:30:00Z' } } }
+
+components:
+  schemas:
+    Statut: { type: string, enum: [submitted, in_progress, resolved, rejected] }
+    NouveauSignalement:
+      type: object
+      required: [title, category, district, description]
+      properties:
+        title:       { type: string, minLength: 5, maxLength: 80 }
+        category:    { type: string, enum: [eclairage, voirie, proprete, mobilier] }
+        district:    { type: string, enum: [Centre, Nord, Sud] }
+        description: { type: string, minLength: 20, maxLength: 1000 }
+    Signalement:
+      allOf:
+        - $ref: '#/components/schemas/NouveauSignalement'
+        - type: object
+          properties:
+            id:         { type: integer }
+            reference:  { type: string, example: SIG-017 }
+            status:     { $ref: '#/components/schemas/Statut' }
+            created_at: { type: string, format: date-time }
+            updated_at: { type: string, format: date-time }
+            history:
+              type: array
+              items: { type: object, properties: { status: { $ref: '#/components/schemas/Statut' }, at: { type: string, format: date-time } } }
+    Liste:
+      type: object
+      properties:
+        data:  { type: array, items: { $ref: '#/components/schemas/Signalement' } }
+        count: { type: integer }
+    Erreur:
+      type: object
+      properties:
+        error:  { type: string, description: message lisible }
+        fields: { type: object, additionalProperties: { type: string }, description: 'erreur par champ (422 uniquement)' }
+  responses:
+    NonAuthentifie: { description: Jeton absent ou expiré – le front invite à se reconnecter, sans bouton Réessayer }
+    Interdit:       { description: Rôle insuffisant – le front masque l'action et l'explique }
+    Invalide:
+      description: Données refusées – le front affiche fields[...] sous chaque champ et conserve la saisie
+      content: { application/json: { example: { error: Données invalides, fields: { title: Entre 5 et 80 caractères } } } }
+
+# ── Écarts connus entre le contrat et l'API (à tenir à jour) ──────────────────────
+x-ecarts:
+  - route: GET /signalements
+    ecart: "<ex. l'API pédagogique renvoie 'area' au lieu de 'district'>"
+    absorbe_par: "<ex. adaptateur front versSignalement()>"
+    decision: "<ex. on garde 'district' côté front, l'adaptateur traduit jusqu'au 9/12>"
