@@ -11,7 +11,32 @@
 
     <h1>Suivi du signalement</h1>
 
-    {% if signalement is null %}
+    {# État erreur de chargement #}
+
+    {% if erreur|default(false) %}
+
+        <section class="error-state" role="alert">
+
+            <h2>Impossible de charger le signalement</h2>
+
+            <p>
+                Une erreur est survenue lors de la récupération
+                du signalement. Veuillez réessayer dans
+                quelques instants.
+            </p>
+
+            <a href="{{ path('app_signalement_suivi', {
+                reference: reference
+            }) }}"
+               class="btn-primary">
+                Réessayer
+            </a>
+
+        </section>
+
+    {# État signalement introuvable #}
+
+    {% elseif signalement is null %}
 
         <section class="empty-state">
 
@@ -29,6 +54,8 @@
             </a>
 
         </section>
+
+    {# État signalement disponible #}
 
     {% else %}
 
@@ -63,7 +90,9 @@
                 <dd>{{ signalement.adresse }}</dd>
 
                 <dt>Description du problème</dt>
-                <dd class="detail-description">{{ signalement.description }}</dd>
+                <dd class="detail-description">
+                    {{ signalement.description }}
+                </dd>
 
                 <dt>Date du signalement</dt>
                 <dd>
@@ -76,9 +105,13 @@
 
         </section>
 
+        {# Historique du traitement #}
+
         <section class="detail-card">
 
             <h2>Historique du traitement</h2>
+
+            {# État historique vide #}
 
             {% if signalement.historique is empty %}
 

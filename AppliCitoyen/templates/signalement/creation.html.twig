@@ -86,10 +86,19 @@
 
             {{ form_errors(form) }}
 
+            {# Titre du signalement #}
+            {{ form_row(form.titre) }}
+
+            {# Catégorie du problème #}
             {{ form_row(form.categorie) }}
 
+            {# Quartier du problème #}
+            {{ form_row(form.quartier) }}
+
+            {# Adresse du problème #}
             {{ form_row(form.adresse) }}
 
+            {# Description du problème #}
             {{ form_row(form.description) }}
 
             <button type="submit"

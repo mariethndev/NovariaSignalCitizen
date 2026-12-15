@@ -11,6 +11,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
+use Symfony\Component\Validator\Constraints\Length;
 
 class SignalementType extends AbstractType
 {
@@ -21,6 +22,21 @@ class SignalementType extends AbstractType
     {
         $builder
 
+            // Titre du signalement
+            ->add('titre', TextType::class, [
+                'label' => 'Titre du signalement',
+                'required' => true,
+                'attr' => [
+                    'placeholder' => 'Ex. Nid-de-poule sur la chaussée',
+                ],
+                'constraints' => [
+                    new NotBlank(
+                        message: 'Veuillez renseigner un titre.'
+                    ),
+                    new Length(min: 5, max: 80),
+                ],
+            ])
+
             // Catégorie du problème
             ->add('categorie', ChoiceType::class, [
                 'label' => 'Catégorie du problème',
@@ -28,14 +44,31 @@ class SignalementType extends AbstractType
                 'help' => 'Choisissez la catégorie correspondant le mieux au problème rencontré.',
                 'choices' => [
                     'Voirie & Chaussée' => 'voirie',
-                    'Éclairage & Mobilier urbain' => 'eclairage',
+                    'Éclairage' => 'eclairage',
                     'Espaces verts & Propreté' => 'proprete',
-                    'Autre' => 'autre',
+                    'Mobilier urbain' => 'mobilier',
                 ],
                 'required' => true,
                 'constraints' => [
                     new NotBlank(
                         message: 'Veuillez sélectionner une catégorie.'
+                    ),
+                ],
+            ])
+
+            // Quartier du problème
+            ->add('quartier', ChoiceType::class, [
+                'label' => 'Quartier du problème',
+                'placeholder' => 'Sélectionnez un quartier',
+                'choices' => [
+                    'Centre' => 'Centre',
+                    'Nord' => 'Nord',
+                    'Sud' => 'Sud',
+                ],
+                'required' => true,
+                'constraints' => [
+                    new NotBlank(
+                        message: 'Veuillez sélectionner un quartier.'
                     ),
                 ],
             ])
@@ -68,6 +101,7 @@ class SignalementType extends AbstractType
                     new NotBlank(
                         message: 'Veuillez décrire le problème.'
                     ),
+                    new Length(min: 20, max: 1000),
                 ],
             ])
 
