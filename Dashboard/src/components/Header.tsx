@@ -67,6 +67,9 @@ export function Header({ activeTab, onSelectTab }: HeaderProps) {
           >
             Statistiques
           </button>
+          <a href="http://127.0.0.1:8080" className="nav-link">
+            Accueil citoyen
+          </a>
         </nav>
       </div>
     </header>

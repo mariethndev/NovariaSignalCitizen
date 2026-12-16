@@ -57,6 +57,19 @@ export function useStatistics() {
   return { data, loading, error, refetch };
 }
 
+function useDebounce<T>(value: T, delay = 1000): T {
+  const [data, setData] = useState<T>(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setData(value), delay)
+
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [value, delay])
+
+  return data
+}
+
 export function useSignalement(filtres: FiltresSignalement = {}) {
   const [data, setData] = useState<Signalement[]>([]);
   const [count, setCount] = useState<number>(0);
@@ -68,6 +81,8 @@ export function useSignalement(filtres: FiltresSignalement = {}) {
     setReloadKey((n) => n + 1);
   }
 
+  const debouncedQ = useDebounce(filtres.q, 1000)
+
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
@@ -75,7 +90,7 @@ export function useSignalement(filtres: FiltresSignalement = {}) {
       setError(null);
       try {
         const apiData = await getSignalements(
-          { district: filtres.district, status: filtres.status, q: filtres.q },
+          { district: filtres.district, status: filtres.status, q: debouncedQ },
           controller.signal,
         );
         setData(apiData.items);
@@ -99,7 +114,7 @@ export function useSignalement(filtres: FiltresSignalement = {}) {
     return () => {
       controller.abort();
     };
-  }, [filtres.district, filtres.status, filtres.q, reloadKey]);
+  }, [filtres.district, filtres.status, debouncedQ, reloadKey]);
 
   return { data, count, loading, error, refetch };
 }

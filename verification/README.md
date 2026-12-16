@@ -6,6 +6,14 @@
 
 Novaria Signal permet à un citoyen de déposer un signalement concernant l’espace public, de consulter son avancement et de retrouver son historique. Un tableau de bord destiné aux agents permet de consulter et de traiter les signalements. Le projet comprend une landing page, une application citoyenne Symfony/Twig, un dashboard React et une API pédagogique commune pour la recette intégrée.
 
+> **Guides liés dans le dépôt :**
+> - Vue d’ensemble & démarrage rapide : [`../README.md`](../README.md)
+> - Documentation détaillée du Dashboard React : [`../Dashboard/README.md`](../Dashboard/README.md)
+> - Ce document détaille l’installation complète d’équipe et la **recette automatisée Playwright (CIT 06)**.
+
+### Sommaire
+1. [Accéder au dépôt GitHub](#1-accéder-au-dépôt-github) · 2. [Contenu du dépôt](#2-contenu-du-dépôt) · 3. [Prérequis et versions](#3-prérequis-et-versions) · 4. [Installation des dépendances](#4-installation-des-dépendances) · 5. [Démarrage (4 terminaux)](#5-démarrage-du-projet--quatre-terminaux) · 6. [Application citoyenne (CIT 03)](#6-application-citoyenne--cit-03) · 7. [API pédagogique & état d’intégration](#7-api-pédagogique-architecture-et-réel-ou-simulé) · 8. [Configuration et sécurité](#8-configuration-et-sécurité) · 9. [Tests et recette Playwright (CIT 06)](#9-tests-et-recette--cit-06) · 10. [Dépannage rapide](#10-dépannage-rapide) · 11. [Versionnement et points restant à valider](#11-versionnement-et-points-restant-à-valider) · 12. [Usage de l’IA](#12-usage-de-lia)
+
 ## 1. Accéder au dépôt GitHub
 
 - **Dépôt :** [mariethndev/NovariaSignalCitizen](https://github.com/mariethndev/NovariaSignalCitizen)
@@ -140,13 +148,17 @@ if (Test-Path package-lock.json) {
 }
 
 # Copier l'exemple uniquement s'il existe et si aucune configuration locale n'est présente.
-if ((Test-Path .env.example) -and -not (Test-Path .env.local)) {
-    Copy-Item .env.example .env.local
+if ((Test-Path .env.example) -and -not (Test-Path .env) -and -not (Test-Path .env.local)) {
+    Copy-Item .env.example .env
 }
 cd ..
 ```
 
-Contrôler la configuration API utilisée par le dashboard et vérifier que l’URL correspond à `http://127.0.0.1:3001/api` (selon le format attendu par l’adaptateur). Les noms des variables doivent être lus dans le projet ; ne pas en inventer.
+*(Sous macOS / Linux : `cd Dashboard && npm ci && cp -n .env.example .env && cd ..`)*
+
+Contrôler la configuration API dans `Dashboard/.env` (ou `.env.local`) :
+- **`VITE_API_CIBLE=http://127.0.0.1:3001`** (**attention : sans `/api` à la fin**, car le proxy Vite de `Dashboard/vite.config.ts` relaie déjà automatiquement `/api/*` vers cette cible ; à l’inverse, `AppliCitoyen/.env` utilise `NOVARIA_API_URL=http://127.0.0.1:3001/api` avec `/api`).
+- **`VITE_API_TOKEN=demo-agent`** (profil agent disposant des droits de lecture et de `PATCH`).
 
 ### 4.3. Tests Playwright à la racine
 
@@ -185,13 +197,13 @@ Le kit fournit des données fictives en mémoire. Utiliser une seule instance d�
 
 ```powershell
 cd AppliCitoyen
-php -S localhost:8000 -t public
+php -S 127.0.0.1:8000 -t public
 ```
 
-- [Créer un signalement](http://localhost:8000/signalement/creation)
-- [Mes signalements](http://localhost:8000/mes-signalements)
+- [Créer un signalement](http://127.0.0.1:8000/signalement/creation)
+- [Mes signalements](http://127.0.0.1:8000/mes-signalements)
 
-Le serveur PHP intégré est destiné au développement local, pas à la production. Ne pas lancer le serveur depuis la racine du dépôt : le dossier `public/` est celui d’`AppliCitoyen`.
+Le serveur PHP intégré est destiné au développement local, pas à la production. Ne pas lancer le serveur depuis la racine du dépôt : le dossier `public/` est celui d’`AppliCitoyen`. **Astuce importante sous Windows :** utiliser `127.0.0.1:8000` (et non `localhost:8000`) garantit l’écoute en IPv4 attendue par `verification/parcours-critique.spec.js` (`CITIZEN = 'http://127.0.0.1:8000'`).
 
 ### Terminal 3 — Landing page
 
@@ -206,17 +218,17 @@ Ouvrir [http://127.0.0.1:8080](http://127.0.0.1:8080). Cette commande convient �
 
 ```powershell
 cd Dashboard
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
-Ouvrir [http://127.0.0.1:5173](http://127.0.0.1:5173) si Vite utilise ce port. Si le terminal affiche un autre port, libérer le port prévu ou harmoniser les URL de configuration et celles des tests avant de lancer Playwright.
+Ouvrir [http://127.0.0.1:5173](http://127.0.0.1:5173) (`-- --host 127.0.0.1` garantit que Vite répond bien sur `127.0.0.1:5173` pour Playwright sous Windows comme sous macOS/Linux). Si le terminal affiche un autre port, libérer le port `5173` ou harmoniser les URL de configuration et celles des tests avant de lancer Playwright.
 
 ### Récapitulatif des services
 
 | Service | URL locale |
 | --- | --- |
 | Landing page | `http://127.0.0.1:8080` |
-| Symfony Citizen | `http://localhost:8000/signalement/creation` |
+| Symfony Citizen | `http://127.0.0.1:8000/signalement/creation` |
 | Dashboard React | `http://127.0.0.1:5173` |
 | API pédagogique | `http://127.0.0.1:3001/api` |
 | Santé de l’API | `http://127.0.0.1:3001/api/health` |
@@ -389,7 +401,7 @@ Avant envoi à l’équipe :
 - Compléter `docs/contrat-api.yaml` et `docs/recette.md` à partir des réponses réellement observées.
 - Nadir : confirmer la navigation de la landing et les tests d’accessibilité.
 - Marie : compléter les preuves d’idempotence, du double clic, de sécurité et d’accessibilité ; confirmer le raccordement citoyen.
-- Ludo : confirmer les routes métier, les états réseau, l’annulation, la temporisation 300 ms, l’anti-double-clic, les conflits 409 et la date de calcul des statistiques.
+- Ludo : raccordement Dashboard vérifié (`GET /signalements`, `GET /signalements/:id`, `PATCH /signalements/:id`, `GET /stats`, annulation `AbortController`, debounce 300 ms sur `q`, désactivation anti-double-clic `updating`, gestion des conflits `409` et affichage de `computed_at`) — finaliser le dépôt des preuves correspondantes dans `docs/recette.md`.
 
 ## 12. Usage de l’IA
 

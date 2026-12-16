@@ -19,13 +19,17 @@
     <body>
 
         <header class="header">
-            <a href="{{ path('app_signalement_creation') }}" class="brand">
+            <a href="http://127.0.0.1:8080" class="brand" aria-label="Retour à l'accueil Novaria Signal">
                 <img src="{{ asset('images/logo.png') }}"
                      alt="Novaria Signal"
                      class="logo">
             </a>
 
             <nav class="navigation" aria-label="Navigation principale">
+                <a href="http://127.0.0.1:8080">
+                    Accueil
+                </a>
+
                 <a href="{{ path('app_signalement_creation') }}">
                     Créer un signalement
                 </a>
