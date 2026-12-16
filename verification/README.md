@@ -209,10 +209,10 @@ Le serveur PHP intégré est destiné au développement local, pas à la product
 
 ```powershell
 cd LandingPage
-php -S 127.0.0.1:8080
+php -S 127.0.0.1:8080 router.php
 ```
 
-Ouvrir [http://127.0.0.1:8080](http://127.0.0.1:8080). Cette commande convient à la landing statique documentée ; suivre son README si son mode de démarrage a changé.
+Ouvrir [http://127.0.0.1:8080](http://127.0.0.1:8080). Le script `router.php` permet au serveur PHP intégré de servir les images partagées du dossier `../assets/` tout en conservant l’URL racine `http://127.0.0.1:8080` attendue par Playwright.
 
 ### Terminal 4 — Dashboard React
 
